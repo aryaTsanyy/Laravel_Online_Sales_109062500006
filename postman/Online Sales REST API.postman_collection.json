@@ -175,7 +175,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "{{admin_token}}",
+              "value": "{{customer_token}}",
               "type": "string"
             }
           ]
@@ -306,7 +306,7 @@
           }
         },
         "url": {
-          "raw": "{{base_url}}/admin/orders/{{order_id}}/status",
+          "raw": "{{base_url}}/admin/orders/{{order_id}}/cancel",
           "host": [
             "{{base_url}}"
           ],
@@ -314,7 +314,7 @@
             "admin",
             "orders",
             "{{order_id}}",
-            "status"
+            "cancel"
           ]
         }
       },
@@ -348,6 +348,72 @@
           "path": [
             "auth",
             "logout"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Admin/stats(403)",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{customer_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/admin/stats",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "admin",
+            "stats"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Admin/stats(200)",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/admin/stats",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "admin",
+            "stats"
           ]
         }
       },
